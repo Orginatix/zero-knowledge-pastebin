@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Knowledge Pastebin</title>
+  <link rel="stylesheet" href="/github-dark.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Zero-Knowledge Pastebin</h1>
+  <p>Your text is encrypted in your browser. The server cannot read it.</p>
+
+  <!-- Part 1: create a paste -->
+  <div id="create-section" hidden>
+    <label for="text">Text or code</label>
+    <textarea id="text" rows="12"></textarea>
+
+    <label for="language">Language</label>
+    <select id="language">
+      <option value="plaintext">Plain text</option>
+      <option value="javascript">JavaScript</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="cpp">C++</option>
+      <option value="xml">HTML</option>
+      <option value="css">CSS</option>
+    </select>
+
+    <label for="expiry">Expires after</label>
+    <select id="expiry">
+      <option value="600">10 minutes</option>
+      <option value="3600">1 hour</option>
+      <option value="86400">1 day</option>
+    </select>
+
+    <label for="password">Password (optional)</label>
+    <input id="password" type="password">
+
+    <label><input id="burn" type="checkbox"> Burn after reading</label>
+
+    <button id="create-button">Create link</button>
+  </div>
+
+  <!-- Part 2: show the link -->
+  <div id="link-section" hidden>
+    <label for="link">Your secret link</label>
+    <input id="link" readonly>
+    <a href="/">Create another paste</a>
+  </div>
+
+  <!-- Part 3: open a paste -->
+  <div id="open-section" hidden>
+    <p id="warning"></p>
+    <div id="password-section" hidden>
+      <label for="open-password">Password</label>
+      <input id="open-password" type="password">
+    </div>
+    <button id="open-button">Show paste</button>
+  </div>
+
+  <!-- Part 4: the decrypted paste -->
+  <pre id="output-section" hidden><code id="output"></code></pre>
+
+  <p id="message"></p>
+
+  <script src="/highlight.min.js"></script>
+  <script src="/encryption.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
